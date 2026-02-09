@@ -1,0 +1,91 @@
+body {
+    background-color: #f7ede2;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 600px;
+}
+
+/* --- Tronco del Árbol --- */
+.tree-container {
+    position: relative;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+}
+
+.trunk {
+    width: 15px;
+    height: 100px;
+    background-color: #5d4037;
+    position: absolute;
+    bottom: 0;
+    border-radius: 5px;
+}
+
+/* --- Corazones (Hojas) --- */
+.hearts-container {
+    position: absolute;
+    bottom: 80px;
+    width: 200px;
+    height: 200px;
+}
+
+.heart {
+    position: absolute;
+    background-color: #e91e63;
+    width: 15px;
+    height: 15px;
+    transform: rotate(-45deg);
+    opacity: 0;
+    animation: fadeInHeart 2s forwards;
+}
+
+.heart::before, .heart::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #e91e63;
+    border-radius: 50%;
+}
+
+.heart::before { top: -8px; left: 0; }
+.heart::after { left: 8px; top: 0; }
+
+@keyframes fadeInHeart {
+    to { opacity: 1; transform: rotate(-45deg) scale(1.2); }
+}
+
+/* --- Texto y Contador --- */
+.message-container {
+    margin-top: 20px;
+    color: #333;
+}
+
+#typed-text {
+    height: 60px;
+    font-size: 1.2rem;
+    color: #ad1457;
+}
+
+.counter {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+#timer span {
+    font-weight: bold;
+    color: #d81b60;
+}
